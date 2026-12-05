@@ -989,6 +989,10 @@ h3 {
   box-shadow: -5px 0 0 var(--sage-deep), 5px 2px 0 var(--sage);
 }
 
+.shop-item-info {
+  min-width: 0;
+}
+
 .shop-item-info strong {
   display: block;
   font-family: var(--font-display);
@@ -1000,7 +1004,8 @@ h3 {
   margin: 0.15rem 0;
   font-size: 0.8rem;
   color: var(--ink-soft);
-  line-height: 1.3;
+  line-height: 1.35;
+  overflow-wrap: break-word;
 }
 
 .price {

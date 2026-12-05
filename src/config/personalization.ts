@@ -18,7 +18,7 @@ export const SENDER_NAME = 'Anna';
 export const RECIPIENT_AGE = 19;
 export const GIFT_FROM = SENDER_NAME;
 export const APP_TITLE = 'hunny hours';
-export const APP_SUBTITLE = 'a soft place to study, together';
+export const APP_SUBTITLE = "helen & anna's study spot";
 
 // ---- Opening welcome (first visit and the birthday keepsake) --------------
 /** Shown as written. Do not lowercase this title in CSS. */
@@ -168,6 +168,24 @@ export const COLOR_NOTES = {
   woodDark: '#5c4030',
   lavender: '#b8a9c9',
   ink: '#3d3429',
+} as const;
+
+// ---- Shop blurbs (edit wording only here) ---------------------------------
+export const SHOP_DESCRIPTIONS = {
+  'sunflower-vase': 'happy jolly lil vase of sunflowers for the windowsill',
+  cactus: 'low maintenance af, will always support you in #hatingmen',
+  'honey-pot': 'a little pot of hunny (for morale & sweetness)',
+  'birthday-cupcake': 'frosted just for you!! birthday exclusive!!!!',
+  'stacked-books': 'all of my fav books (just for your library) hehe',
+  'fairy-lights': 'straight from my home to ur dorm :)',
+  'plush-bear': '#throwback to our sleepover(s)',
+  'cozy-blanket': 'for the cold cold cold seattle nights :(',
+  'strawberry-mug': 'coffee not included but love & warmth very much included!!',
+  'mushroom-lamp': 'muuuushroooommm',
+  'pressed-flower': 'cute af bloom preserved behind glass',
+  'friendship-photo': 'CLICK ME!!',
+  'tea-tray': 'perfect for ur own lil tea party',
+  'window-plant': 'reminiscent of the ones in your bedroom @ home <3',
 } as const;
 
 // ---- Economy defaults -----------------------------------------------------
