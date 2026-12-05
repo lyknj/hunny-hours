@@ -1,19 +1,26 @@
 /**
  * ============================================================
- * HUNNY HOURS — PERSONALIZATION (edit this file only)
+ * HUNNY HOURS — PERSONALIZATION
  * ============================================================
- * All gift-specific names, messages, dialogue, and keepsakes live here.
- * Change these values before gifting; the rest of the app reads from this file.
+ * Edit this file to change gift copy. The rest of the app reads these
+ * values; do not duplicate the letter, caption, or dialogue in components.
+ *
+ * Letters are multiline strings. Blank lines are real paragraph breaks.
+ * Keep Anna's lines exactly as casual as you want them — the app does not
+ * rewrite capitalization or spelling.
  */
 
-// ---- Names & titles -------------------------------------------------------
-export const RECIPIENT_NAME = 'helen';
+// ---- Names ----------------------------------------------------------------
+/** Who the gift is for. */
+export const RECIPIENT_NAME = 'Helen';
+/** Who the gift is from. */
+export const SENDER_NAME = 'Anna';
 export const RECIPIENT_AGE = 19;
-export const GIFT_FROM = 'your friends';
+export const GIFT_FROM = SENDER_NAME;
 export const APP_TITLE = 'hunny hours';
 export const APP_SUBTITLE = 'a soft place to study, together';
 
-// ---- Birthday intro (all UI text is lowercase by design) ------------------
+// ---- Welcome screen -------------------------------------------------------
 export const BIRTHDAY_HEADLINE = 'happy 19th birthday, helen!';
 export const BIRTHDAY_WELCOME =
   'welcome to hunny hours — a little study nest made just for you. take a breath, open your gift, and settle in with anna and the hundred acre friends.';
@@ -23,82 +30,67 @@ export const BIRTHDAY_GIFT_REVEAL =
 export const BIRTHDAY_ENTER = 'enter hunny hours';
 export const KEEPSAKE_LABEL = 'birthday keepsake';
 
-// ---- Friendship letter (clickable photo frame / keepsake) -----------------
-export const FRIENDSHIP_LETTER_TITLE = 'a note for helen';
-export const FRIENDSHIP_LETTER = `dear helen,
+// ---- Main birthday letter (opens from the friendship frame) --------------
+export const FRIENDSHIP_LETTER_TITLE = 'HAPPY BIRTHDAY!!!';
 
-nineteen looks good on you — curious, kind, and already building a life that feels like yours.
+export const FRIENDSHIP_LETTER = `hi helen,
 
-this little room is a reminder that focus can be gentle. that rest belongs in the same day as work. that you don't have to do any of it alone.
+i'll keep it short and sweet here, but HAPPY HAPPY BIRTHDAY!! i hope you have the best day (and year) ever, i can't believe you're 19?!?! no matter how many miles apart we are, i hope you know i'm always thinking of you and always here for you. WE will make the meetup (at each others respective colleges) happen at some point, but for now, i hope you enjoy my attempt at making you never feel alone w/ the help of winnie the pooh & friends :)
 
-anna will keep you company. so will we, in our own ways.
+sincerely,
+anna`;
 
-happy birthday. we love you.
+// ---- Hidden envelope note -------------------------------------------------
+export const ENVELOPE_TITLE = 'SUPER hidden note';
 
-— your people`;
+export const ENVELOPE_NOTE = `hi! congrats on finding me (the super duper hidden envelope note). your reward is...a second letter (spot the puns hehe)
 
-export const ENVELOPE_TEASER = 'a hidden note, just for you';
-export const ENVELOPE_NOTE = `p.s. if the days feel heavy, come back here. the kettle is always warm, the rain is optional, and somebody is glad you showed up.`;
+hell-en yeah, it's your birthday! i hope your day is full of cakes and candles and joy and happiness and laughter! helen back and enjoy the cake, you highkey popped off this past year, and i can't wait to celebrate with you in sd. after all, you know what they call a birthday party for helen...a helen-good time! anyways, you're one in a helen and i genuinely love you to the moon and back. see you soon :)`;
 
 // ---- Photo frame ----------------------------------------------------------
-export const PHOTO_CAPTION = 'us, somewhere soft';
-/** Optional: place an image at /public/assets/decorations/friendship-photo.png */
-export const PHOTO_PATH = '/assets/decorations/friendship-photo.png';
+export const PHOTO_CAPTION = 'study buddies, even from miles away ♡';
 
-// ---- Anna (optional art: /public/assets/companions/anna-{study,break,celebrate}.png)
+// ---- Anna -----------------------------------------------------------------
 export const ANNA_DISPLAY_NAME = 'anna';
 export const ANNA_DESCRIPTION =
-  'a quiet study companion with a soft sweater and kinder eyes than any textbook. she sits nearby when you focus, and she never rushes you.';
+  'your loudest study buddy — enthusiastic, a little unhinged, and always in your corner.';
 
+/**
+ * Anna's exact cheers. She sounds like a college friend, not a gentle
+ * storybook narrator. Edit wording only in this list.
+ */
+export const ANNA_LINES = [
+  'yOU GOT THIS!!!',
+  'gooooooo helennnnnn',
+  'lock tf in gang (affectionate) (kindly)',
+  'gogoogogogoogogo',
+  'oh em gee the way ur locked like wifedat',
+  "me when she's locked #fineshyt",
+  'you made it outta cca..you def got ts bro',
+  'RAHHHHHHHHHHH',
+] as const;
+
+const [youGotThis, goHelen, lockIn, gogo, lockedIn, fineshyt, madeItOut, rah] =
+  ANNA_LINES;
+
+/**
+ * Which cheers belong to which moment. Clicking her can say any of them.
+ * The app shuffles within the list and will not repeat the same line twice
+ * in a row.
+ */
 export const ANNA_DIALOGUE = {
-  greeting: [
-    'hey helen. the desk is clear whenever you are.',
-    'welcome back. i saved you the good chair.',
-    'soft light today. good weather for a little focus.',
-  ],
-  focusStart: [
-    'okay — twenty-five gentle minutes. i’ll be right here.',
-    'let’s begin. one page at a time is still progress.',
-    'timer’s on. breathe in, then begin.',
-  ],
-  duringFocus: [
-    'you’re doing fine. keep going.',
-    'i like the quiet with you.',
-    'still here. still proud.',
-  ],
-  break: [
-    'break time. stretch your shoulders for me?',
-    'tea moment. the world can wait five minutes.',
-    'you earned this pause. take it fully.',
-  ],
-  sessionComplete: [
-    'session done. that was real work.',
-    'another hunny hour in the jar. nice.',
-    'look at you — finished and still soft.',
-  ],
-  returnVisit: [
-    'you came back. that means something.',
-    'the room missed you a little.',
-    'hey again. want to pick up where we left off?',
-  ],
-  lateNight: [
-    'it’s late. be kind to your eyes.',
-    'midnight study has a magic — and a bedtime.',
-    'i’ll stay up with you, but only if you promise rest after.',
-  ],
-  clicked: [
-    'hm? oh — hi.',
-    'yes? i’m listening.',
-    'need a nudge? you’ve got this.',
-  ],
-  milestone: [
-    'that streak looks lovely on you.',
-    'milestone unlocked. soft applause from the cottage.',
-    'you’re building a habit that loves you back.',
-  ],
+  greeting: [goHelen, youGotThis, madeItOut],
+  focusStart: [youGotThis, lockIn, gogo, goHelen],
+  duringFocus: [lockedIn, fineshyt, gogo, lockIn],
+  break: [youGotThis, goHelen, rah],
+  sessionComplete: [rah, madeItOut, youGotThis, goHelen],
+  returnVisit: [goHelen, youGotThis, madeItOut],
+  lateNight: [lockIn, youGotThis, goHelen],
+  clicked: ANNA_LINES,
+  milestone: [rah, madeItOut, youGotThis, lockedIn],
 } as const;
 
-// ---- Other companions -----------------------------------------------------
+// ---- Other companions (gentle, unchanged personalities) -------------------
 export const COMPANION_DIALOGUE = {
   pooh: {
     greeting: ['oh, hello. is it a hunny kind of day?', 'i brought snacks. mostly emotional ones.'],
