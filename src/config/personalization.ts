@@ -20,13 +20,13 @@ export const GIFT_FROM = SENDER_NAME;
 export const APP_TITLE = 'hunny hours';
 export const APP_SUBTITLE = 'a soft place to study, together';
 
-// ---- Welcome screen -------------------------------------------------------
-export const BIRTHDAY_HEADLINE = 'happy 19th birthday, helen!';
+// ---- Opening welcome (first visit and the birthday keepsake) --------------
+/** Shown as written. Do not lowercase this title in CSS. */
+export const BIRTHDAY_HEADLINE = 'WELCOME TO HUNNY HOURS!!';
+export const BIRTHDAY_SUBTITLE = 'aka your own personalized study space :D';
 export const BIRTHDAY_WELCOME =
-  'welcome to hunny hours — a little study nest made just for you. take a breath, open your gift, and settle in with anna and the hundred acre friends.';
+  "i hope you find this a peaceful place (or tab?) you can return to!! me (and the hundred acre friends) will be vibing with you at all times hehe anyways enclosed as a part of your 19th birthday gift is 190 hunny coins (yes i know i'm very creative) and a birthday cupcake for your desk <3";
 export const BIRTHDAY_GIFT_LABEL = 'open your birthday gift';
-export const BIRTHDAY_GIFT_REVEAL =
-  'inside: 190 hunny coins, a birthday cupcake for your desk, and a room that waits for you. no rush — just soft light and warm company.';
 export const BIRTHDAY_ENTER = 'enter hunny hours';
 export const KEEPSAKE_LABEL = 'birthday keepsake';
 

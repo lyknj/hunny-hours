@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   ANNA_LINES,
+  BIRTHDAY_HEADLINE,
+  BIRTHDAY_SUBTITLE,
+  BIRTHDAY_WELCOME,
   ENVELOPE_NOTE,
   ENVELOPE_TITLE,
   FRIENDSHIP_LETTER,
@@ -19,6 +22,14 @@ i'll keep it short and sweet here, but HAPPY HAPPY BIRTHDAY!! i hope you have th
 
 sincerely,
 anna`);
+  });
+
+  it('keeps the opening welcome exactly', () => {
+    expect(BIRTHDAY_HEADLINE).toBe('WELCOME TO HUNNY HOURS!!');
+    expect(BIRTHDAY_SUBTITLE).toBe('aka your own personalized study space :D');
+    expect(BIRTHDAY_WELCOME).toBe(
+      "i hope you find this a peaceful place (or tab?) you can return to!! me (and the hundred acre friends) will be vibing with you at all times hehe anyways enclosed as a part of your 19th birthday gift is 190 hunny coins (yes i know i'm very creative) and a birthday cupcake for your desk <3",
+    );
   });
 
   it('keeps the hidden note exactly', () => {

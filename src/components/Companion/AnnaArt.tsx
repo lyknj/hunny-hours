@@ -1,8 +1,6 @@
 import type { CompanionState } from '../../types/game';
 
-const HAIR = '#241c18';
-const HAIR_DEEP = '#16110f';
-const HAIR_SOFT = '#3d2e28';
+const HAIR = '#161616';
 const SKIN = '#f4cbb8';
 const BLUSH = '#e7a090';
 const SWEATER = '#e4a3a8';
@@ -29,34 +27,16 @@ export function AnnaArt({ state }: { state: CompanionState }) {
 function BackHair() {
   return (
     <g className="anna-back-hair">
-      {/* Crown sits behind the face and joins both lengths of hair. */}
-      <ellipse cx="60" cy="46" rx="36" ry="34" fill={HAIR} />
+      {/* Flat cap over the scalp, only a little wider than the face. */}
       <path
         fill={HAIR}
-        d="M30 52
-           C16 64 10 92 16 118
-           C20 140 34 152 46 148
-           C42 124 40 96 48 74
-           C44 62 36 54 30 52 Z"
+        d="M36 52
+           C34 28 46 12 60 12
+           C74 12 86 28 84 52
+           Z"
       />
-      <path
-        fill={HAIR}
-        d="M90 52
-           C104 64 110 92 104 118
-           C100 140 86 152 74 148
-           C78 124 80 96 72 74
-           C76 62 84 54 90 52 Z"
-      />
-      <path
-        fill={HAIR_DEEP}
-        opacity="0.35"
-        d="M22 78 C16 104 26 132 42 146 L46 112 C36 100 30 88 22 78 Z"
-      />
-      <path
-        fill={HAIR_DEEP}
-        opacity="0.35"
-        d="M98 78 C104 104 94 132 78 146 L74 112 C84 100 90 88 98 78 Z"
-      />
+      <path fill={HAIR} d="M32 34 H44 L46 126 H34 Z" />
+      <path fill={HAIR} d="M76 34 H88 L86 126 H74 Z" />
     </g>
   );
 }
@@ -64,47 +44,8 @@ function BackHair() {
 function FrontHair() {
   return (
     <g className="anna-front-hair">
-      {/* Bangs bridge the two side locks across the forehead. */}
-      <path
-        fill={HAIR}
-        d="M36 48
-           C38 28 48 20 60 20
-           C72 20 82 28 84 48
-           C76 38 70 46 60 40
-           C50 46 44 38 36 48 Z"
-      />
-      <path
-        fill={HAIR}
-        d="M38 40
-           C30 54 26 78 30 104
-           C32 122 38 136 46 140
-           C44 116 42 92 50 72
-           C52 56 48 44 38 40 Z"
-      />
-      <path
-        fill={HAIR}
-        d="M82 40
-           C90 54 94 78 90 104
-           C88 122 82 136 74 140
-           C76 116 78 92 70 72
-           C68 56 72 44 82 40 Z"
-      />
-      <path
-        d="M50 24 C56 18 68 20 74 28"
-        fill="none"
-        stroke={HAIR_SOFT}
-        strokeWidth="2.4"
-        strokeLinecap="round"
-        opacity="0.85"
-      />
-      <path
-        d="M46 36 C52 48 54 44 58 34"
-        fill="none"
-        stroke={HAIR_DEEP}
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        opacity="0.45"
-      />
+      {/* Short fringe so the forehead stays hair, not a separate bar. */}
+      <path fill={HAIR} d="M40 26 H80 L78 42 Q60 38 42 42 Z" />
     </g>
   );
 }

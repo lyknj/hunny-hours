@@ -1135,10 +1135,30 @@ h3 {
   letter-spacing: 0.04em;
 }
 
+.birthday-overlay {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow-y: auto;
+}
+
+.birthday-card {
+  margin: auto;
+  text-transform: none;
+}
+
 .birthday-card h1 {
-  font-size: clamp(1.8rem, 5vw, 2.4rem);
-  margin-bottom: 0.75rem;
-  text-transform: lowercase;
+  font-size: clamp(1.45rem, 4.4vw, 1.95rem);
+  line-height: 1.15;
+  margin-bottom: 0.35rem;
+  text-transform: none;
+}
+
+.birthday-subtitle {
+  margin: 0 0 0.85rem;
+  color: var(--ink);
+  font-size: 1.05rem;
+  line-height: 1.35;
 }
 
 .birthday-welcome,
@@ -1146,6 +1166,7 @@ h3 {
   color: var(--ink-soft);
   line-height: 1.5;
   margin: 0 0 1.25rem;
+  text-transform: none;
 }
 
 .gift-box {

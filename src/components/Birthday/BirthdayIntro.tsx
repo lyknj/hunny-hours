@@ -1,8 +1,8 @@
 import {
   BIRTHDAY_ENTER,
   BIRTHDAY_GIFT_LABEL,
-  BIRTHDAY_GIFT_REVEAL,
   BIRTHDAY_HEADLINE,
+  BIRTHDAY_SUBTITLE,
   BIRTHDAY_WELCOME,
 } from '../../config/personalization';
 import { useGame } from '../../hooks/GameContext';
@@ -14,11 +14,11 @@ export function BirthdayIntro() {
   return (
     <div className="birthday-overlay" role="dialog" aria-labelledby="bday-title">
       <div className="birthday-card">
-        <p className="birthday-eyebrow">hunny hours</p>
         <h1 id="bday-title">{BIRTHDAY_HEADLINE}</h1>
+        <p className="birthday-subtitle">{BIRTHDAY_SUBTITLE}</p>
         <p className="birthday-welcome">{BIRTHDAY_WELCOME}</p>
 
-        {!save.birthday.giftOpened ? (
+        {!save.birthday.giftOpened && (
           <button
             type="button"
             className="gift-box"
@@ -29,8 +29,6 @@ export function BirthdayIntro() {
             <span className="gift-bow" />
             <span className="gift-label">{BIRTHDAY_GIFT_LABEL}</span>
           </button>
-        ) : (
-          <p className="gift-reveal">{BIRTHDAY_GIFT_REVEAL}</p>
         )}
 
         <button
