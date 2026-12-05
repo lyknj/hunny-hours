@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   ANNA_LINES,
+  APP_SUBTITLE,
   BIRTHDAY_HEADLINE,
   BIRTHDAY_SUBTITLE,
   BIRTHDAY_WELCOME,
@@ -9,7 +10,9 @@ import {
   FRIENDSHIP_LETTER,
   FRIENDSHIP_LETTER_TITLE,
   PHOTO_CAPTION,
+  SHOP_DESCRIPTIONS,
 } from '../config/personalization';
+import { SHOP_ITEMS } from '../config/shop';
 import { SAVE_KEY, SAVE_VERSION } from '../config/constants';
 import { pickDialogue, resetDialogueMemory } from '../utils/dialogue';
 
@@ -38,6 +41,31 @@ anna`);
 
 hell-en yeah, it's your birthday! i hope your day is full of cakes and candles and joy and happiness and laughter! helen back and enjoy the cake, you highkey popped off this past year, and i can't wait to celebrate with you in sd. after all, you know what they call a birthday party for helen...a helen-good time! anyways, you're one in a helen and i genuinely love you to the moon and back. see you soon :)`);
     expect(PHOTO_CAPTION).toBe('study buddies, even from miles away ♡');
+  });
+
+  it('keeps the header subtitle and shop blurbs exactly', () => {
+    expect(APP_SUBTITLE).toBe("helen & anna's study spot");
+    expect(SHOP_DESCRIPTIONS).toEqual({
+      'sunflower-vase': 'happy jolly lil vase of sunflowers for the windowsill',
+      cactus: 'low maintenance af, will always support you in #hatingmen',
+      'honey-pot': 'a little pot of hunny (for morale & sweetness)',
+      'birthday-cupcake': 'frosted just for you!! birthday exclusive!!!!',
+      'stacked-books': 'all of my fav books (just for your library) hehe',
+      'fairy-lights': 'straight from my home to ur dorm :)',
+      'plush-bear': '#throwback to our sleepover(s)',
+      'cozy-blanket': 'for the cold cold cold seattle nights :(',
+      'strawberry-mug': 'coffee not included but love & warmth very much included!!',
+      'mushroom-lamp': 'muuuushroooommm',
+      'pressed-flower': 'cute af bloom preserved behind glass',
+      'friendship-photo': 'CLICK ME!!',
+      'tea-tray': 'perfect for ur own lil tea party',
+      'window-plant': 'reminiscent of the ones in your bedroom @ home <3',
+    });
+    for (const item of SHOP_ITEMS) {
+      expect(item.description).toBe(
+        SHOP_DESCRIPTIONS[item.id as keyof typeof SHOP_DESCRIPTIONS],
+      );
+    }
   });
 
   it('does not bump the save version', () => {

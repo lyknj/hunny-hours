@@ -1,6 +1,5 @@
 /**
- * Notebook doodle of two girls. Used inside the frame and when it is opened.
- * Keep this line art simple so it still reads at a small size.
+ * Notebook doodle of two stick figures. Used inside the frame and when it is opened.
  */
 const INK = '#3d3429';
 
@@ -27,7 +26,6 @@ function StickGirl({ cx, lean }: { cx: number; lean: number }) {
       <path d={`M${cx} 92 L${cx - 12} 118`} />
       <path d={`M${cx} 92 L${cx + 12} 118`} />
       <circle cx={cx} cy="50" r="13" fill="#f6dec4" />
-      <path d={`M${cx - 12} 48 Q${cx} 36 ${cx + 12} 48`} fill="none" />
       <circle cx={cx - 5} cy="49" r="1.25" fill={INK} stroke="none" />
       <circle cx={cx + 5} cy="49" r="1.25" fill={INK} stroke="none" />
       <path d={`M${cx - 5} 55 Q${cx} 60 ${cx + 5} 55`} fill="none" />
