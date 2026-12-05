@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { EnvironmentId } from '../../types/game';
 import { Decorations } from './Decorations';
 
@@ -7,6 +8,7 @@ interface Props {
   focusActive: boolean;
   onPhotoClick: () => void;
   onEnvelopeClick: () => void;
+  children?: ReactNode;
 }
 
 export function StudyRoom({
@@ -15,11 +17,12 @@ export function StudyRoom({
   focusActive,
   onPhotoClick,
   onEnvelopeClick,
+  children,
 }: Props) {
   return (
     <div className={`study-room env-${environment} ${focusActive ? 'is-focus' : ''}`}>
       <svg
-        className="room-svg"
+        className="room-svg room-back"
         viewBox="0 0 900 560"
         role="img"
         aria-label={`${environment} study room`}
@@ -177,34 +180,21 @@ export function StudyRoom({
           ))}
         </g>
 
-        {/* Desk */}
-        <g className="desk">
-          <rect x="250" y="455" width="420" height="18" rx="3" fill="#8b6914" />
-          <rect x="270" y="473" width="18" height="55" fill="#6b4f2e" />
-          <rect x="630" y="473" width="18" height="55" fill="#6b4f2e" />
-          <rect x="280" y="400" width="200" height="55" rx="4" fill="#efe6d6" opacity="0.35" />
-          {/* Notebook */}
-          <rect x="360" y="420" width="70" height="50" rx="2" fill="#f6f0e4" stroke="#c4a574" />
-          <line x1="370" y1="435" x2="420" y2="435" stroke="#d4c4a8" />
-          <line x1="370" y1="445" x2="415" y2="445" stroke="#d4c4a8" />
-          <line x1="370" y1="455" x2="410" y2="455" stroke="#d4c4a8" />
+        {/* Chair sits behind the desk. Legs continue under the apron. */}
+        <g className="chair" transform="translate(392, 358)">
+          <rect x="22" y="88" width="12" height="78" rx="2" fill="#5c4030" />
+          <rect x="72" y="88" width="12" height="78" rx="2" fill="#5c4030" />
+          <rect x="14" y="74" width="80" height="16" rx="4" fill="#6b4f2e" />
+          <rect x="20" y="6" width="68" height="76" rx="8" fill="#8b6914" />
+          <rect x="28" y="16" width="52" height="50" rx="6" fill="#a07828" opacity="0.45" />
         </g>
 
-        {/* Chair */}
-        <g className="chair" transform="translate(500, 400)">
-          <rect x="20" y="20" width="70" height="12" rx="3" fill="#6b4f2e" />
-          <rect x="25" y="-40" width="60" height="65" rx="6" fill="#8b6914" />
-          <rect x="28" y="32" width="10" height="50" fill="#5c4030" />
-          <rect x="72" y="32" width="10" height="50" fill="#5c4030" />
-        </g>
-
-        {/* Desk lamp */}
-        <g className="desk-lamp" transform="translate(600, 360)">
-          <rect x="40" y="90" width="24" height="8" rx="2" fill="#5c4030" />
-          <path d="M52 90 Q 52 40 20 30" fill="none" stroke="#5c4030" strokeWidth="4" />
-          <path d="M0 35 L40 20 L35 45 Z" fill="#e6b84d" />
-          <ellipse className="lamp-pool" cx="20" cy="80" rx="70" ry="40" fill="url(#lampGlow)" />
-        </g>
+        <Decorations
+          layer="back"
+          equipped={equipped}
+          onPhotoClick={onPhotoClick}
+          onEnvelopeClick={onEnvelopeClick}
+        />
 
         {/* Dust motes */}
         <g className="dust-motes" aria-hidden>
@@ -221,13 +211,38 @@ export function StudyRoom({
           ))}
         </g>
 
+      </svg>
+
+      {children}
+
+      <svg className="room-svg room-front" viewBox="0 0 900 560" aria-hidden>
+        <g className="desk">
+          <rect x="250" y="446" width="420" height="14" rx="3" fill="#a07828" />
+          <rect x="250" y="456" width="420" height="12" fill="#8b6914" />
+          <rect x="258" y="468" width="404" height="34" rx="2" fill="#6b4f2e" />
+          <rect x="258" y="468" width="404" height="4" fill="#8b6914" opacity="0.4" />
+          <rect x="270" y="500" width="18" height="52" fill="#5c4030" />
+          <rect x="632" y="500" width="18" height="52" fill="#5c4030" />
+          <rect x="286" y="418" width="72" height="28" rx="2" fill="#f6f0e4" stroke="#c4a574" />
+          <line x1="294" y1="426" x2="348" y2="426" stroke="#d4c4a8" />
+          <line x1="294" y1="432" x2="340" y2="432" stroke="#d4c4a8" />
+          <line x1="294" y1="438" x2="334" y2="438" stroke="#d4c4a8" />
+        </g>
+
+        <g className="desk-lamp" transform="translate(600, 352)">
+          <rect x="40" y="94" width="24" height="8" rx="2" fill="#5c4030" />
+          <path d="M52 94 Q 52 44 20 34" fill="none" stroke="#5c4030" strokeWidth="4" />
+          <path d="M0 39 L40 24 L35 49 Z" fill="#e6b84d" />
+          <ellipse className="lamp-pool" cx="18" cy="86" rx="64" ry="28" fill="url(#lampGlow)" />
+        </g>
+
         <Decorations
+          layer="front"
           equipped={equipped}
           onPhotoClick={onPhotoClick}
           onEnvelopeClick={onEnvelopeClick}
         />
 
-        {/* Focus vignette overlay hint via rect */}
         {focusActive && (
           <rect
             x="0"

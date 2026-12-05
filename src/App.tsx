@@ -78,26 +78,35 @@ function Shell() {
             onEnvelopeClick={() =>
               dispatch({ type: 'SET_ENVELOPE', open: true })
             }
-          />
-          <div className="companion-layer">
-            <CompanionFigure
-              id={save.prefs.companionId}
-              state={cState}
-              onClick={() => speak('clicked')}
-            />
-            {save.prefs.showSecondCompanion &&
-              save.prefs.secondaryCompanionId &&
-              save.prefs.secondaryCompanionId !== save.prefs.companionId && (
-                <CompanionFigure
-                  id={save.prefs.secondaryCompanionId}
-                  state={cState === 'study' ? 'idle' : cState}
-                  secondary
-                  onClick={() =>
-                    speak('clicked', save.prefs.secondaryCompanionId!)
-                  }
-                />
-              )}
-          </div>
+          >
+            <div
+              className={`companion-layer${
+                save.prefs.showSecondCompanion &&
+                save.prefs.secondaryCompanionId &&
+                save.prefs.secondaryCompanionId !== save.prefs.companionId
+                  ? ' has-secondary'
+                  : ''
+              }`}
+            >
+              <CompanionFigure
+                id={save.prefs.companionId}
+                state={cState}
+                onClick={() => speak('clicked')}
+              />
+              {save.prefs.showSecondCompanion &&
+                save.prefs.secondaryCompanionId &&
+                save.prefs.secondaryCompanionId !== save.prefs.companionId && (
+                  <CompanionFigure
+                    id={save.prefs.secondaryCompanionId}
+                    state={cState === 'study' ? 'idle' : cState}
+                    secondary
+                    onClick={() =>
+                      speak('clicked', save.prefs.secondaryCompanionId!)
+                    }
+                  />
+                )}
+            </div>
+          </StudyRoom>
           <DialogueBubble />
         </div>
 
